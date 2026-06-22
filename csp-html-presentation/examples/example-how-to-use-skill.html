@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Example deck explaining how to use the CSP HTML presentation skill">
+  <title>How to Use csp-html-presentation</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --csp-text: #575463;
+      --csp-text-light: #9491A1;
+      --csp-text-dark: #312F37;
+      --csp-blue: #6082B6;
+      --csp-blue-light: #E7ECF4;
+      --csp-red: #BF4F51;
+      --csp-yellow: #E6BE8A;
+      --csp-opal: #A8C3BC;
+      --csp-green: #4F7942;
+      --white: #FFFFFF;
+      --rule: #D7D8E2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #EDEDF1;
+      color: var(--csp-text);
+      font-family: Lato, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+      padding: 0;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+      padding: 30px 64px 56px;
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .slide:not(.title-slide):not(.section-slide)::before {
+      content: "";
+      position: absolute;
+      left: 25px;
+      top: 0;
+      width: 4px;
+      height: 108px;
+      background: var(--csp-blue);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .title-slide {
+      padding: 250px 40px 70px;
+    }
+
+    .title-slide h1 {
+      margin: 0 0 8px;
+      color: var(--csp-text);
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .title-slide .author {
+      margin: 0;
+      color: var(--csp-blue);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .title-slide .date {
+      position: absolute;
+      left: 40px;
+      bottom: 44px;
+      margin: 0;
+      color: var(--csp-blue);
+      font-size: 28px;
+      font-weight: 400;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--csp-text);
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .frame-subtitle {
+      display: block;
+      margin-top: 2px;
+      color: var(--csp-blue);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    h3 {
+      margin-bottom: 12px;
+      color: var(--csp-text);
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.16;
+    }
+
+    p,
+    li {
+      color: var(--csp-text);
+      font-size: 29px;
+      font-weight: 400;
+      line-height: 1.22;
+    }
+
+    .content {
+      margin-top: 58px;
+    }
+
+    .content.compact {
+      margin-top: 38px;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0 0 0 34px;
+      list-style: none;
+    }
+
+    li {
+      position: relative;
+      margin: 0 0 14px;
+      padding-left: 27px;
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 10px solid var(--csp-blue);
+    }
+
+    li ul {
+      margin-top: 8px;
+      padding-left: 14px;
+    }
+
+    li li {
+      margin-bottom: 8px;
+      font-size: 24px;
+      font-weight: 300;
+    }
+
+    li li::before {
+      top: 0.54em;
+      width: 5px;
+      height: 5px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--csp-blue);
+    }
+
+    strong,
+    .emphasis {
+      color: var(--csp-red);
+      font-weight: 900;
+    }
+
+    .accent {
+      color: var(--csp-blue);
+      font-weight: 900;
+    }
+
+    .two-col {
+      display: flex;
+      gap: 42px;
+      align-items: flex-start;
+    }
+
+    .col {
+      flex: 1;
+    }
+
+    .col-wide {
+      flex: 1.35;
+    }
+
+    .col-narrow {
+      flex: 0.78;
+    }
+
+    .highlight {
+      margin-top: 26px;
+      padding: 17px 22px;
+      border-left: 4px solid var(--csp-blue);
+      background: var(--csp-blue-light);
+      color: var(--csp-text);
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .highlight.warning {
+      border-left-color: var(--csp-red);
+      background: #FAF0F0;
+    }
+
+    .highlight.success {
+      border-left-color: var(--csp-green);
+      background: #EEF4EF;
+    }
+
+    .highlight.gold {
+      border-left-color: var(--csp-yellow);
+      background: #FFF6E8;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 4px 9px 5px;
+      background: var(--csp-blue-light);
+      color: var(--csp-blue);
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .tag.red {
+      background: #FAF0F0;
+      color: var(--csp-red);
+    }
+
+    .tag.green {
+      background: #EEF4EF;
+      color: var(--csp-green);
+    }
+
+    .tag.gold {
+      background: #FFF6E8;
+      color: #8B642D;
+    }
+
+    .tag.opal {
+      background: #EFF6F4;
+      color: #52756F;
+    }
+
+    .figure-card {
+      padding: 14px 16px 12px;
+      border: 1px solid var(--rule);
+      background: #FBFBFD;
+    }
+
+    .workflow-figure {
+      display: block;
+      width: 100%;
+      height: 230px;
+    }
+
+    .figure-caption {
+      margin-top: 10px;
+      color: var(--csp-text-light);
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 10px;
+    }
+
+    .process-step {
+      min-height: 170px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--csp-blue);
+      background: #FAFAFC;
+    }
+
+    .process-step .number {
+      color: var(--csp-blue);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .process-step .label {
+      margin-top: 8px;
+      color: var(--csp-text);
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .process-step .note {
+      margin-top: 9px;
+      color: var(--csp-text-light);
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .box-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .box-card {
+      min-height: 128px;
+      padding: 16px 18px;
+      border-left: 5px solid var(--csp-blue);
+      background: var(--csp-blue-light);
+    }
+
+    .box-card.red {
+      border-left-color: var(--csp-red);
+      background: #FAF0F0;
+    }
+
+    .box-card.green {
+      border-left-color: var(--csp-green);
+      background: #EEF4EF;
+    }
+
+    .box-card.gold {
+      border-left-color: var(--csp-yellow);
+      background: #FFF6E8;
+    }
+
+    .box-card .role {
+      color: var(--csp-text);
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .box-card .note {
+      margin-top: 8px;
+      color: var(--csp-text);
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 62px;
+      padding: 8px 9px;
+      border: 1px solid var(--rule);
+      background: var(--white);
+    }
+
+    .swatch .chip {
+      width: 18px;
+      height: 42px;
+      flex: 0 0 auto;
+    }
+
+    .swatch .name {
+      color: var(--csp-text);
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .swatch .value {
+      margin-top: 4px;
+      color: var(--csp-text-light);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: var(--csp-text);
+      font-size: 22px;
+    }
+
+    th {
+      padding: 10px 12px;
+      border-bottom: 3px solid var(--csp-blue);
+      color: var(--csp-text);
+      font-weight: 900;
+      text-align: left;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    tr.best td {
+      background: #EEF4EF;
+      color: var(--csp-green);
+      font-weight: 700;
+    }
+
+    pre {
+      margin: 0;
+      padding: 18px 20px;
+      overflow: hidden;
+      background: #F4F4F6;
+      color: var(--csp-text-dark);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 18px;
+      line-height: 1.36;
+      border-left: 4px solid var(--csp-blue);
+    }
+
+    .section-slide {
+      padding: 0;
+      background: var(--white);
+    }
+
+    .section-mark {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+    }
+
+    .section-slide .octagon {
+      position: absolute;
+      left: 229px;
+      top: 147px;
+      width: 426px;
+      height: 426px;
+      background: var(--csp-blue-light);
+      clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+    }
+
+    .section-slide h2 {
+      position: absolute;
+      left: 482px;
+      top: 333px;
+      width: 620px;
+      color: var(--csp-text);
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.08;
+    }
+
+    .slide-num {
+      position: absolute;
+      left: 31px;
+      bottom: 24px;
+      color: var(--csp-blue);
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .footcite {
+      position: absolute;
+      right: 31px;
+      bottom: 28px;
+      max-width: 930px;
+      color: var(--csp-green);
+      font-size: 18px;
+      line-height: 1.18;
+      text-align: right;
+    }
+
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        width: 1280px;
+        height: 720px;
+        margin: 0;
+        background: var(--white);
+      }
+
+      .deck {
+        display: block;
+        padding: 0;
+      }
+
+      .slide {
+        width: 1280px;
+        height: 720px;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide title-slide">
+      <h1>How to Use csp-html-presentation</h1>
+      <p class="author">A worked example deck</p>
+      <p class="date">CSP HTML Presentation Skill</p>
+    </section>
+
+    <section class="slide section-slide">
+      <svg class="section-mark" viewBox="0 0 1280 720" aria-hidden="true">
+        <line x1="170" y1="0" x2="725" y2="720" stroke="#6082B6" stroke-width="4"></line>
+      </svg>
+      <div class="octagon" aria-hidden="true"></div>
+      <h2>Start with the right job</h2>
+    </section>
+
+    <section class="slide">
+      <h2>What this skill is for</h2>
+      <span class="frame-subtitle">Standalone academic HTML slides in the CSP LaTeX style</span>
+      <div class="content">
+        <ul>
+          <li>Create a browser/PDF deck for academic sharing, teaching, or lab updates.</li>
+          <li>Keep the look close to the CSP Beamer template:
+            <ul>
+              <li>white canvas, Lato, blue frame accents</li>
+              <li>triangular bullets and lower-left frame numbers</li>
+            </ul>
+          </li>
+          <li>Use fixed <span class="accent">1280x720</span> slides as presentation frames.</li>
+        </ul>
+      </div>
+      <span class="slide-num">1</span>
+    </section>
+
+    <section class="slide">
+      <h2>The normal workflow</h2>
+      <span class="frame-subtitle">Use the skill as a production checklist and visual system</span>
+      <div class="content compact">
+        <div class="process">
+          <div class="process-step">
+            <div class="number">01</div>
+            <div class="label">Clarify the talk</div>
+            <div class="note">Audience, duration, title, required figures, and final delivery format.</div>
+          </div>
+          <div class="process-step">
+            <div class="number">02</div>
+            <div class="label">Start from the template</div>
+            <div class="note">Copy the HTML, keep the fixed slide dimensions, and edit slide sections.</div>
+          </div>
+          <div class="process-step">
+            <div class="number">03</div>
+            <div class="label">Validate in browser</div>
+            <div class="note">Check the title slide, densest slide, section slide, and print/PDF output.</div>
+          </div>
+        </div>
+        <div class="highlight">The skill is most useful when the deck has to be portable and visually consistent.</div>
+      </div>
+      <span class="slide-num">2</span>
+    </section>
+
+    <section class="slide">
+      <h2>File anatomy</h2>
+      <span class="frame-subtitle">The skill keeps instructions small and examples separate</span>
+      <div class="content compact">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Use it when</th>
+              <th>What to copy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="best">
+              <td>SKILL.md</td>
+              <td>You need the rules and quality bar.</td>
+              <td>Workflow, colors, validation checks.</td>
+            </tr>
+            <tr>
+              <td>template-csp-presentation.html</td>
+              <td>You are starting a new deck.</td>
+              <td>CSS, slide shells, section motif.</td>
+            </tr>
+            <tr>
+              <td>examples/example-advanced.html</td>
+              <td>You need component patterns.</td>
+              <td>Figure, table, code, and split layouts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="slide-num">3</span>
+    </section>
+
+    <section class="slide section-slide">
+      <svg class="section-mark" viewBox="0 0 1280 720" aria-hidden="true">
+        <line x1="170" y1="0" x2="725" y2="720" stroke="#6082B6" stroke-width="4"></line>
+      </svg>
+      <div class="octagon" aria-hidden="true"></div>
+      <h2>Build within constraints</h2>
+    </section>
+
+    <section class="slide">
+      <h2>Style rules to preserve</h2>
+      <span class="frame-subtitle">The constraints are what make the deck read as CSP</span>
+      <div class="content">
+        <ul>
+          <li>Use <span class="tag">Lato</span> and the CSP color aliases.</li>
+          <li>Keep slide titles large and left aligned with the vertical blue bar.</li>
+          <li>Use section slides for transitions between major parts of the talk.</li>
+          <li>Split overflow content into a new slide; keep readable sizing.</li>
+        </ul>
+        <div class="highlight warning">Scrollable content needs a second slide.</div>
+      </div>
+      <span class="slide-num">4</span>
+    </section>
+
+    <section class="slide">
+      <h2>Boxes and color controls</h2>
+      <span class="frame-subtitle">Use semantic classes so emphasis stays consistent</span>
+      <div class="content compact">
+        <div class="box-grid">
+          <div class="box-card">
+            <div class="role"><span class="tag">blue</span> Main interpretation</div>
+            <div class="note">Use the default highlight for the central reading of a result.</div>
+          </div>
+          <div class="box-card gold">
+            <div class="role"><span class="tag gold">gold</span> Design choice</div>
+            <div class="note">Use gold for contrasts, selected conditions, or planned comparisons.</div>
+          </div>
+          <div class="box-card red">
+            <div class="role"><span class="tag red">red</span> Check needed</div>
+            <div class="note">Use red for diagnostics, exclusions, or fragile assumptions.</div>
+          </div>
+          <div class="box-card green">
+            <div class="role"><span class="tag green">green</span> Validated output</div>
+            <div class="note">Use green for robustness checks, accepted outputs, or stable findings.</div>
+          </div>
+        </div>
+        <div class="swatch-row" aria-label="CSP color swatches">
+          <div class="swatch"><span class="chip" style="background: var(--csp-text);"></span><div><div class="name">text</div><div class="value">#575463</div></div></div>
+          <div class="swatch"><span class="chip" style="background: var(--csp-blue);"></span><div><div class="name">blue</div><div class="value">#6082B6</div></div></div>
+          <div class="swatch"><span class="chip" style="background: var(--csp-red);"></span><div><div class="name">red</div><div class="value">#BF4F51</div></div></div>
+          <div class="swatch"><span class="chip" style="background: var(--csp-yellow);"></span><div><div class="name">gold</div><div class="value">#E6BE8A</div></div></div>
+          <div class="swatch"><span class="chip" style="background: var(--csp-opal);"></span><div><div class="name">opal</div><div class="value">#A8C3BC</div></div></div>
+          <div class="swatch"><span class="chip" style="background: var(--csp-green);"></span><div><div class="name">green</div><div class="value">#4F7942</div></div></div>
+        </div>
+      </div>
+      <span class="slide-num">5</span>
+    </section>
+
+    <section class="slide">
+      <h2>Figures and portability</h2>
+      <span class="frame-subtitle">Use external files while drafting, embed final local figures when sharing</span>
+      <div class="content compact two-col">
+        <div class="col">
+          <ul>
+            <li>Make figures with cspplot or the same CSP palette.</li>
+            <li>Export clear PNGs at presentation size.</li>
+            <li>Encode final images as <span class="accent">base64 data URIs</span> for a one-file deck.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <div class="figure-card" aria-label="Figure workflow for portable HTML slides">
+            <svg class="workflow-figure" viewBox="0 0 500 230" role="img" aria-labelledby="workflow-title">
+              <title id="workflow-title">Workflow for converting an analysis figure into a portable HTML slide image</title>
+              <rect x="16" y="74" width="122" height="70" rx="0" fill="#E7ECF4" stroke="#6082B6" stroke-width="3"></rect>
+              <rect x="190" y="74" width="122" height="70" rx="0" fill="#F4F4F6" stroke="#575463" stroke-width="3"></rect>
+              <rect x="364" y="74" width="122" height="70" rx="0" fill="#EEF4EF" stroke="#4F7942" stroke-width="3"></rect>
+              <text x="77" y="106" text-anchor="middle" fill="#575463" font-size="19" font-weight="700">cspplot</text>
+              <text x="77" y="128" text-anchor="middle" fill="#575463" font-size="15">PNG export</text>
+              <text x="251" y="106" text-anchor="middle" fill="#575463" font-size="19" font-weight="700">base64</text>
+              <text x="251" y="128" text-anchor="middle" fill="#575463" font-size="15">data URI</text>
+              <text x="425" y="106" text-anchor="middle" fill="#575463" font-size="19" font-weight="700">HTML</text>
+              <text x="425" y="128" text-anchor="middle" fill="#575463" font-size="15">single file</text>
+              <line x1="146" y1="109" x2="180" y2="109" stroke="#6082B6" stroke-width="4"></line>
+              <polygon points="180,109 168,101 168,117" fill="#6082B6"></polygon>
+              <line x1="320" y1="109" x2="354" y2="109" stroke="#6082B6" stroke-width="4"></line>
+              <polygon points="354,109 342,101 342,117" fill="#6082B6"></polygon>
+            </svg>
+            <div class="figure-caption">Figure 1. A cspplot figure is exported as PNG, encoded as a base64 data URI, and embedded into a single portable HTML deck.</div>
+          </div>
+        </div>
+      </div>
+      <div class="footcite">Use useful alt text for every embedded image.</div>
+      <span class="slide-num">6</span>
+    </section>
+
+    <section class="slide">
+      <h2>Validation before delivery</h2>
+      <span class="frame-subtitle">Claim deck readiness after the browser checks pass</span>
+      <div class="content">
+        <ul>
+          <li>Open the deck at 1280x720 and inspect key slides.</li>
+          <li>Check for leftover scaffolding text:
+            <ul>
+              <li>unfinished markers, filler prose, or accidental scaffold labels</li>
+            </ul>
+          </li>
+          <li>Run an overflow check across every <span class="accent">.slide</span>.</li>
+          <li>Use print preview or PDF export with backgrounds enabled.</li>
+        </ul>
+      </div>
+      <span class="slide-num">7</span>
+    </section>
+
+    <section class="slide">
+      <h2>Minimal delivery checklist</h2>
+      <span class="frame-subtitle">What the skill should make easy to remember</span>
+      <div class="content">
+        <ul>
+          <li><strong>Purpose:</strong> academic HTML slides, fixed 16:9, CSP style.</li>
+          <li><strong>Starting point:</strong> copy the template, then replace slide content.</li>
+          <li><strong>Visual identity:</strong> white Beamer-style slides, Lato, blue accents.</li>
+          <li><strong>Final check:</strong> zero overflow, clean console, print-safe layout.</li>
+        </ul>
+        <div class="highlight">A good output has the CSP LaTeX look and a portable HTML file structure.</div>
+      </div>
+      <span class="slide-num">8</span>
+    </section>
+  </main>
+</body>
+</html>
