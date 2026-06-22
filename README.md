@@ -1,4 +1,4 @@
-# My Slide Skill
+# CSP HTML Slides Skill
 
 This repository contains `csp-html-presentation`, a portable skill for creating fixed-size standalone HTML slide decks for academic talks in a style that roughly follows the CSP LaTeX/Beamer template.
 
